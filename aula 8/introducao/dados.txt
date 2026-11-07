@@ -1,0 +1,2 @@
+Escrevendo um arquivo em Python!!!
+adicionando mais texto
