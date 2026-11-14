@@ -1,1 +1,32 @@
-[]
+[
+    {
+        "descricao": "despesa",
+        "valor": 20000.0,
+        "tipo": "despesa",
+        "data": "14/11/2026 11:30"
+    },
+    {
+        "descricao": "2",
+        "valor": 2000.0,
+        "tipo": "receita",
+        "data": "14/11/2026 11:32"
+    },
+    {
+        "descricao": "2",
+        "valor": 3.0,
+        "tipo": "despesa",
+        "data": "14/11/2026 11:32"
+    },
+    {
+        "descricao": "2",
+        "valor": 3.0,
+        "tipo": "despesa",
+        "data": "14/11/2026 11:32"
+    },
+    {
+        "descricao": "323",
+        "valor": 23.0,
+        "tipo": "despesa",
+        "data": "14/11/2026 11:32"
+    }
+]

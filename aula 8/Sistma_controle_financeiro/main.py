@@ -12,7 +12,7 @@ def menu():
     print("0. Sair")
     return input("escolha uma opção")
 
-def salvar_dados():
+def salvar_dados(transacoes):
     with open(bd, "w", encoding = "utf-8")as arquivo:
         json.dump(transacoes,arquivo,indent=4,ensure_ascii=False)
 
@@ -32,13 +32,44 @@ def adicionar_transacao(transacoes,descricao,valor,tipo):
     salvar_dados(transacoes)
     print(f"{tipo} resgistrada: {descricao} - R$ {valor}")
 
+def listar_transacoes(transacoes):
+    print("transacoes:")
+    for transacao in transacoes:
+        print(f"{transacao['data']} - {transacao['tipo']} - {transacao['valor']} - {transacao['descricao']}")
+
+def calcular_saldo(transacoes):
+    saldo = 0
+    for transacao in transacoes:
+        if transacao["tipo"] == "receita":
+            saldo += transacao["valor"]
+        else:
+            saldo -= transacao["valor"]
+
+    return saldo
+    
 transacoes = carregar_dados()
 
 while True:
 
     opcao = menu()
     if opcao == "1":
-        adicionar_transacao
+        descricao = input("descricao da receita: ")
+        valor = float(input("Valor (R$):"))
+        adicionar_transacao(transacoes,descricao,valor,"receita")
 
     elif opcao == "2":
-        adicionar_transacao()
+        descricao = input("descricao da receita: ")
+        valor = float(input("Valor (R$):"))
+        adicionar_transacao(transacoes,descricao,valor,"despesa")
+
+    elif opcao == "3":
+        listar_transacoes(transacoes)
+
+
+    elif opcao == "4":
+        print(f"saldo atual: R${calcular_saldo(transacoes)}")
+
+
+    elif opcao == "0":
+        print("Até logo!")
+        break 
