@@ -1,3 +1,4 @@
+
 import random
 
 palavras = [
@@ -12,14 +13,38 @@ palavras = [
     "abacaxi"
 ]
 
-palavra = random.choice(palavras)
-letras_corretas = []
-letras_erradas = []
-tentativas = 6
-
 print("========================")
 print("     JOGO DA FORCA")
 print("========================")
+
+print("\nEscolha o modo de jogo:")
+print("1 - Palavra aleatória")
+print("2 - Digitar minha própria palavra")
+print("3 - Outro jogador escolhe a palavra")
+
+modo = input("\nDigite sua escolha: ").strip()
+
+if modo == "1":
+    palavra = random.choice(palavras)
+
+elif modo == "2":
+    palavra = input("\nDigite a palavra desejada: ").lower().strip()
+
+elif modo == "3":
+    palavra = input("\nDigite a palavra secreta: ").lower().strip()
+    print("\n" * 30)  # Esconde a palavra da tela
+
+else:
+    print("\nOpção inválida! Encerrando o jogo.")
+    exit()
+
+if not palavra.isalpha():
+    print("Palavra inválida! Use apenas letras.")
+    exit()
+
+letras_corretas = []
+letras_erradas = []
+tentativas = 6
 
 while tentativas > 0:
 
@@ -62,3 +87,4 @@ else:
     print("A palavra era:", palavra)
 
 print("\nObrigado por jogar!")
+
