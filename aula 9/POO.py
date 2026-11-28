@@ -22,7 +22,7 @@ def __init__(self,nome,vida,ataque,defesa,habilidade,velocidade,idade):
 
 
 def atacar(self):
-    print(f"{self.nome} atacou e cansou {self.ataque}")
+    print(f"{self.nome} atacou e causou {self.ataque}")
 
 
 
@@ -30,3 +30,20 @@ def defender(self):
     print(f"{self.nome} defendeu com {self.defesa} pontos de defesa")
 
 def andar(self):
+    print(f"{self.nome}ando a {self.velocidade}metros por minuto")
+
+def pular(self):
+    print("personagem pulou")
+
+def curar(self):
+    print("personagem curou")
+
+mago = personagem("mago", 100,19,10,["fogo", "gelo"],15,25)
+
+mago.atacar()
+mago.defender()
+mago.andar()
+
+print(mago.nome)
+print(mago.vida)
+print(mago.habilidade)
